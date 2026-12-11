@@ -39,6 +39,12 @@ struct Array {
     constexpr static auto size() -> usize {
         return N;
     }
+
+    // the elements left uninitialized, unlike Array() (zero filled). for buffers that are written before use
+    static auto uninit() -> Array {
+        Array a;
+        return a;
+    }
 };
 
 template <class T, usize N, usize... I>
