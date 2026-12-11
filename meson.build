@@ -67,3 +67,12 @@ exe = executable('unique-ptr-test',
   )
 )
 test('unique-ptr', exe)
+
+exe = executable('endian-test',
+  files(
+    'tests/endian.cpp',
+    'tests/noxx-support.cpp',
+  ),
+  cpp_args: ['-fsanitize=undefined', '-fsanitize-trap=undefined'],
+)
+test('endian', exe)
