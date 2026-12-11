@@ -31,7 +31,10 @@ auto set_flag_2(usize& num, bool flag) -> void {
     num = (num & ~usize(0b01)) | flag;
 }
 
-struct ChunkHeader {
+// same as operator new
+constexpr auto malloc_align = usize(__STDCPP_DEFAULT_NEW_ALIGNMENT__);
+
+struct alignas(malloc_align) ChunkHeader {
     // use last two bits of them as a flag
     usize next_r_free; // ..2: next, 1: reserved, 0: is_free
     usize prev_r_r;    // ..2: prev, 1..0: reserved
@@ -72,6 +75,7 @@ struct ChunkHeader {
 constexpr auto chunk_header_align = lsb(alignof(ChunkHeader));
 
 static_assert(chunk_header_align >= 2); // ensure rooms for flags
+static_assert(sizeof(ChunkHeader) % malloc_align == 0);
 
 auto link(ChunkHeader& a, ChunkHeader& b) -> void {
     a.set_next(&b);
